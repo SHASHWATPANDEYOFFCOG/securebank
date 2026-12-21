@@ -233,9 +233,9 @@ docker compose up --build
 The `dev` profile uses an in-memory H2 database and seeds the demo data on every start.
 
 ```bash
-# Terminal 1: backend (Java 17 + Maven)
+# Terminal 1: backend (Java 17; Maven is bundled via the wrapper)
 cd backend
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev      # Windows: mvnw.cmd ...
 
 # Terminal 2: frontend (Node 20+)
 cd frontend
@@ -417,7 +417,7 @@ Services publish an `AuditEvent` in one line. `AuditEventListener` persists it w
 | Browser end-to-end | Real browser against the running app: sign-in, every Scam Shield outcome, payees, PDF, reporting, Panic Freeze, admin review, freeze/unfreeze, role guards, no horizontal overflow at 1440/1280/1024/768/390/360px, no unexpected console errors | ✅ **40 / 40** |
 
 ```bash
-cd backend  && mvn verify                                             # tests + coverage report in target/site/jacoco
+cd backend  && ./mvnw verify                                          # tests + coverage report in target/site/jacoco
 cd frontend && npm test -- --watch=false --browsers=ChromeHeadless
 cd frontend && npm run e2e        # needs a freshly seeded dev backend + `npm start`; BROWSER_CHANNEL=msedge for Edge
 ```
@@ -434,7 +434,7 @@ cd frontend && npm run e2e        # needs a freshly seeded dev backend + `npm st
 - Clickjacking protection (`X-Frame-Options: DENY`) and a CORS allow-list
 - Every sensitive action is audit-logged with user, IP and timestamp
 
-See [SECURITY.md](SECURITY.md) to report a vulnerability.
+See [SECURITY.md](SECURITY.md) to report a vulnerability, and [CONTRIBUTING.md](CONTRIBUTING.md) for development conventions.
 
 ---
 
@@ -466,9 +466,9 @@ securebank/
 │       └── features/                auth, dashboard, accounts, payees, transfers, transactions,
 │                                    scam-shield, security, settings, admin
 ├── docs/screenshots/
+├── .github/                         CI workflow, Dependabot, issue and PR templates
 ├── docker-compose.yml
-├── .github/workflows/ci.yml
-├── DEMO.md
+├── CHANGELOG.md · CONTRIBUTING.md · SECURITY.md · DEMO.md
 └── README.md
 ```
 

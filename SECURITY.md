@@ -19,4 +19,6 @@ You can expect an acknowledgement within a few days.
 - Bean Validation on every request DTO
 - Optimistic locking on balances to prevent double-spending
 - Audit log for logins, failed logins, transfers, freezes and admin actions
-- Account numbers masked in UI and statements wherever the full number is not needed
+- Account numbers and holder names masked wherever the full value is not needed
+- Clickjacking protection and a CORS allow-list
+- Automated dependency updates through Dependabot
