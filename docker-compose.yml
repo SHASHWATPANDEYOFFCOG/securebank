@@ -1,0 +1,50 @@
+# SecureBank: PostgreSQL + Spring Boot API + Angular (nginx).
+# Usage:  cp .env.example .env  (set real secrets)  &&  docker compose up --build
+# Then open http://localhost:4200
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-securebank}
+      POSTGRES_USER: ${POSTGRES_USER:-securebank}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-securebank}
+      DB_USERNAME: ${POSTGRES_USER:-securebank}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-3600000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:4200}
+      DAILY_TRANSFER_LIMIT: ${DAILY_TRANSFER_LIMIT:-200000}
+      COOLING_OFF_MINUTES: ${COOLING_OFF_MINUTES:-30}
+      SEED_DATA: ${SEED_DATA:-true}
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "4200:80"
+
+volumes:
+  postgres-data:
