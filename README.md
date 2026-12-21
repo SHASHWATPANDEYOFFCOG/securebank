@@ -2,6 +2,7 @@
 
 **A digital banking platform with Scam Shield: real-time fraud prevention that stops a scam transfer *before* the money leaves the account.**
 
+[![CI](https://github.com/SHASHWATPANDEYOFFCOG/securebank/actions/workflows/ci.yml/badge.svg)](https://github.com/SHASHWATPANDEYOFFCOG/securebank/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?logo=springboot&logoColor=white)
 ![Angular](https://img.shields.io/badge/Angular-20-DD0031?logo=angular&logoColor=white)
