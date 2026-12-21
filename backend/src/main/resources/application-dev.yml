@@ -1,0 +1,21 @@
+# Local development without PostgreSQL: in-memory H2, seeded with demo data on every start.
+spring:
+  datasource:
+    url: jdbc:h2:mem:securebank;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  h2:
+    console:
+      enabled: false
+
+securebank:
+  cors:
+    # Any local port, so the Angular dev server works whichever port it lands on.
+    allowed-origins: http://localhost:*,http://127.0.0.1:*
+
+logging:
+  level:
+    com.securebank: DEBUG
