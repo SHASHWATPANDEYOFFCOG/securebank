@@ -23,6 +23,8 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # zone.js is versioned in lockstep with Angular (Angular 20 requires ~0.15)
+      - dependency-name: "zone.js"
     groups:
       frontend-minor-and-patch:
         update-types: ["minor", "patch"]
